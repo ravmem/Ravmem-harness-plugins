@@ -1,14 +1,5 @@
 # Release notes
 
-## Unreleased
-
-- **Antigravity onboarding indexes the repository itself.** The `ravmem-onboarding` skill installs the CLI,
-  registers the project and runs `ravmem analyze` for you; only `ravmem auth login` stays manual.
-- **`RAVMEM_LICENSE_KEY` is a `CHANGE_ME` placeholder in the sample `.env`**, matching the published
-  `env.example`. Replace it with your license key; `ravmem license repair` uses it to re-fetch your license
-  without asking again. The setup commands now check that no `CHANGE_ME` is left, license key included, and
-  still never read or print the key.
-
 ## 0.2.0 — Standard MCP, no local bridge
 
 Requires a RavMem server with the MCP revamp (the `/mcp` endpoint with 18 tools, 6 resource templates and
@@ -49,11 +40,17 @@ Requires a RavMem server with the MCP revamp (the `/mcp` endpoint with 18 tools,
   skill and Claude Desktop skills (guidance only there) walk you through a new install: ask new or existing, who does the work and where, then download the latest
   compose file from `https://ravmem.com/docs/docker-compose.yml` and write a sample `.env` (`CHANGE_ME` placeholders you
   fill in yourself), start the stack, and have you activate the license with `ravmem license activate` in your own
-  terminal. The assistant never reads the `.env` and never sees the license key or admin token (`RAVMEM_LICENSE_KEY` in the sample `.env` is optional and left blank).
+  terminal. The assistant never reads the `.env` and never sees the license key or admin token.
   `/ravmem:ravmem-configure` (and equivalents) then connect the tool to the server.
+- **`RAVMEM_LICENSE_KEY` is a `CHANGE_ME` placeholder in the sample `.env`**, matching the published
+  `env.example`. Replace it with your license key; `ravmem license repair` uses it to re-fetch your license
+  without asking again. The setup commands check that no `CHANGE_ME` is left, license key included, and
+  never read or print the key.
 - **Antigravity plugin**: the repository root is now an installable Antigravity plugin (`plugin.json`, `skills/`, `rules/`):
   `agy plugin install https://github.com/ravmem/Ravmem-harness-plugins`. It ships skills and rules only; `/ravmem-configure` adds the
   MCP connection to your own `~/.gemini/config/mcp_config.json`, so your token survives plugin updates.
+- **Antigravity onboarding indexes the repository itself.** The `ravmem-onboarding` skill installs the CLI,
+  registers the project and runs `ravmem analyze` for you; only `ravmem auth login` stays manual.
 - Installing the Claude Code plugin no longer requires `server_url` or `token`: leave them blank on the options screen and set
   them afterwards with `/ravmem:ravmem-configure` (the option descriptions say so).
 
@@ -65,14 +62,10 @@ Requires a RavMem server with the MCP revamp (the `/mcp` endpoint with 18 tools,
 - Tokens are not written into project files: Cursor and Codex read `RAVMEM_TOKEN`; Antigravity project mode
   leaves a placeholder (use `--global` for a private config).
 
-### Verified against the new server image
+### Server image
 
-Tested against `ampaulravmem/ravmem:mcp-revamp` (encrypted, amd64) running in the docker-compose stack: 127 of
-128 MCP checks passed on the first build, covering the protocol (three protocol versions, auth, malformed
-input), all 18 tools with happy and error paths, 6 resources, 5 prompts, memory isolation between teams, and
-the plan's connection limit. The one failure, `from package import module` imports not appearing in
-`code_relations`, and four behaviors the guidance had to work around are fixed in the next server build;
-this release's guidance assumes that build:
+Use the `ravmem/ravmem:latest` server image, which is what the published compose file pulls. The guidance in this
+release expects these server behaviors:
 
 - `memory_load_context(task_id)` includes the task's own learnings and decisions.
 - `memory_list` hides completed tasks unless `include_completed` is true.
@@ -86,8 +79,9 @@ answer with the list of available branches.
 
 ### Known limitations
 
-- Verified: installers and hook scripts against throwaway directories and a live server's REST API.
-  Not yet verified: a harness connecting to `/mcp` on a server running the new image; Claude Code passing
-  plugin options to hooks as `CLAUDE_PLUGIN_OPTION_*`; Antigravity header handling and Cursor `${env:...}`
-  expansion in real clients.
+- Verified: Claude Code connecting to `/mcp` on a current server; installers and hook scripts against throwaway
+  directories and a live server's REST API.
+  Not yet verified: Cursor, Codex CLI, Antigravity and Claude Desktop connecting to `/mcp` on a current server;
+  Claude Code passing plugin options to hooks as `CLAUDE_PLUGIN_OPTION_*`; Antigravity header handling and Cursor
+  `${env:...}` expansion in real clients.
 - Antigravity's MCP config cannot read environment variables.
