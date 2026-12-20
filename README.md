@@ -1,4 +1,45 @@
-# RavMem harness plugins
+# RavMem plugins for AI coding tools
+
+**Stop re-explaining your codebase to every AI agent.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable_HTTP-black.svg)](https://modelcontextprotocol.io)
+[![Website](https://img.shields.io/badge/website-ravmem.com-informational.svg)](https://ravmem.com)
+
+RavMem gives AI coding agents one shared code graph and one team memory, served over MCP from a server you host
+yourself. This repo holds the open-source plugins that connect Claude Code, Cursor, Codex CLI, Antigravity and
+Claude Desktop to it.
+
+[![Watch the RavMem demo on YouTube](https://i.ytimg.com/vi/ctnY2KujgnM/maxresdefault.jpg)](https://www.youtube.com/watch?v=ctnY2KujgnM)
+
+*Click the image to watch the demo on YouTube.*
+
+## Why
+
+- **One code graph.** Index a repo once and every connected agent queries the same map: symbols, callers, call chains
+  and the impact of a change.
+- **One team memory.** Decisions and lessons carry over between sessions, tools and teammates, and people can review
+  and correct them.
+- **Self-hosted.** The server runs on your own infrastructure with Docker Compose.
+
+The plugins are MIT licensed. The RavMem server is a separate, licensed product and needs a license key.
+
+## Quick start (Claude Code)
+
+```
+/plugin marketplace add ravmem/Ravmem-harness-plugins
+/plugin install ravmem@ravmem-integrations
+/ravmem:ravmem-setup
+/ravmem:ravmem-configure
+```
+
+The install step shows an options screen where nothing is required: leave it blank and save. `ravmem-setup` walks you
+through installing a server (Docker with Compose v2 and a license key needed), and `ravmem-configure` connects the
+plugin to it. Already have a server? Skip `ravmem-setup`.
+
+Using another tool? See the install table below.
+
+## How it works
 
 Integrations that connect AI coding tools to a self-hosted [RavMem](https://github.com/ravmem) server: code-graph
 search, impact analysis, and shared agent memory.
